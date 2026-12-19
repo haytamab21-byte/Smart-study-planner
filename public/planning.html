@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emploi du temps | Planificateur d'Études</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .slot { height: 60px; cursor: pointer; vertical-align: middle; transition: 0.15s; font-size: 0.9rem; }
+    .slot:hover { filter: brightness(0.95); }
+    .slot-busy { background-color: #f8d7da !important; color: #842029; font-weight: 600; }
+    .slot-done { text-decoration: line-through; background-color: #d1e7dd !important; color: #0f5132 !important; opacity: 0.85; }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="bg-light">
+
+<!-- Barre de navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4 no-print">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">📚 StudyPlanner</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil & Pomodoro</a></li>
+        <li class="nav-item"><a class="nav-link" href="matieres.html">Matières</a></li>
+        <li class="nav-item"><a class="nav-link active" href="planning.html">Emploi du temps</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container pb-5">
+  <div class="card shadow-sm border-0 p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h2 class="h4 fw-bold mb-1">🗓️ Emploi du temps & Planning de révision</h2>
+        <p class="text-muted small mb-0 no-print">
+          Cliquez sur une case libre pour la marquer <strong>« Cours »</strong>. Après génération, cliquez sur une révision pour la marquer <strong>« Terminée ✅ »</strong>.
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2 no-print">
+        <button class="btn btn-success" onclick="generateSchedule()">⚡ Générer le planning</button>
+        <button class="btn btn-outline-secondary" onclick="window.print()">🖨️ Imprimer / PDF</button>
+        <button class="btn btn-outline-danger" onclick="clearAll()">🗑️ Tout effacer</button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered text-center align-middle mb-0" id="timetable"></table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
